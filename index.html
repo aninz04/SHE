@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Swarnali ❤️</title>
+    <style>
+        /* Base page styling and love-themed background */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* The main white card in the center */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 135, 0.3);
+            z-index: 10;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        /* The question text */
+        h1 {
+            color: #d6336c;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        /* Button layout */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Button styling */
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background-color: #ff477e;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 71, 126, 0.4);
+        }
+
+        button:hover {
+            background-color: #d6336c;
+            transform: scale(1.05);
+        }
+
+        /* The message that shows after she clicks */
+        .success-message {
+            display: none;
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #d6336c;
+            font-weight: bold;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Floating hearts effect */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 105, 135, 0.4);
+            animation: float 4s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="container">
+        <h1 id="question">Swarnali, will you marry me after 3 years?</h1>
+        
+        <div class="btn-container" id="buttons">
+            <button onclick="sheSaidYes()">Yes</button>
+            <button onclick="sheSaidYes()">Option 1</button>
+        </div>
+
+        <div id="success" class="success-message">
+            I knew you'd pick the right answer! ❤️<br>
+            Can't wait for our future together.
+        </div>
+    </div>
+
+    <script>
+        // Function to run when she clicks either button
+        function sheSaidYes() {
+            // Hide the buttons
+            document.getElementById('buttons').style.display = 'none';
+            // Show the success message
+            document.getElementById('success').style.display = 'block';
+        }
+
+        // Generate random floating hearts in the background
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤';
+                heart.classList.add('heart');
+                // Randomize horizontal position, speed, and delay
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(heart);
+            }
+        }
+        
+        // Start the hearts animation when the page loads
+        createHearts();
+    </script>
+</body>
+</html>
